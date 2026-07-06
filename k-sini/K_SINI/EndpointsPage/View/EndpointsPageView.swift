@@ -106,6 +106,9 @@ struct EndpointsPageView: View {
             endpoints = GeoJSONLoader.loadEndpoints(file: "station")
             print("Loaded \(endpoints.count) endpoints")
         }
+        .onAppear {
+            showSheet = true
+        }
     }
 }
 
