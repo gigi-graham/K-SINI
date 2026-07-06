@@ -25,6 +25,8 @@ struct ConfirmPointsView: View {
     
     var body: some View {
         
+//        let _ = print("ConfirmPointsView body re-evaluated, editTarget = \(String(describing: editTarget))")
+        
         ZStack{
             //background (mapView)
             placeholderColor.ignoresSafeArea()
@@ -32,27 +34,26 @@ struct ConfirmPointsView: View {
         }.sheet(isPresented: $showSheet) {
             ConfirmPointsSheet(
                 editTarget: $editTarget
-            )
+            ).sheet(item: $editTarget) {
+                target in
+                ChangePointsSheet(
+                    onSelect: { picked in
+                        switch target {
+                        case .start:
+                            points.start = picked
+                        case .destination:
+                            points.destination = picked
+                        }
+                        editTarget = nil
+                    }
+                )
+            }
                 .presentationDetents([.height(325)])
                 .presentationDragIndicator(.hidden)
                 .interactiveDismissDisabled(true)
                 .presentationBackground(grayBG)
                 .presentationBackgroundInteraction(.enabled)
         }
-//        .sheet(item: $editTarget) {
-//            target in
-//            ChangePointsSheet(
-//                onSelect: { picked in
-//                    switch target {
-//                    case .start:
-//                        points.start = picked
-//                    case .destination:
-//                        points.destination = picked
-//                    }
-//                    editTarget = nil
-//                }
-//            )
-//        }
         
     }
 }

@@ -9,71 +9,53 @@ import SwiftUI
 
 struct ChangePointsSheet: View {
     
-    let endpoints: [Endpoint]
+    @State private var endpoints: [Endpoint] = []
     let onSelect: (Endpoint) -> Void
     
     var sheetTitle: String = "Ganti Lokasi"
     
     @Environment(\.dismiss) private var dismiss
     
+    // no need for enum?
+    
     var body: some View {
         
-        VStack {
-            
-            List {
-                EndpointList(
-                    title: "",
-                    endpoints: endpoints, // change later
-                    onSelect: onSelect,
-                )
+        NavigationStack{
+            VStack {
+                
+                List {
+                    EndpointList(
+                        title: "",
+                        endpoints: endpoints, // change later
+                        onSelect: onSelect
+                    )
+                }.padding(.top, -30)
+                
             }
-  
-        }
-        .navigationTitle(sheetTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button () {
-                    dismiss()
-                } label: {
-                    Image (systemName: "xmark.circle.fill")
-                        .foregroundStyle(Color.blue)
+            .navigationTitle(sheetTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: {
+                        dismiss()
+                    }) {
+                        Label("Dismiss", systemImage: "xmark")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.blue)
                 }
+                
             }
         }
-        
-        
-        
-        
-        
+        .task {
+            endpoints = GeoJSONLoader.loadEndpoints(file: "station")
+            print("Loaded \(endpoints.count) endpoints")
+        }
     }
 }
 
 #Preview {
     ChangePointsSheet(
-        endpoints: [
-            Endpoint(
-                icon: "arrowshape.left",
-                name: "Hallway (Start)",
-                alts: [],
-                description: "sangat lapar",
-                coordinates: [Coordinate(latitude: -6.30222222,
-                                              longitude: 106.65222222)]),
-            Endpoint(
-                icon: "arrowshape.right",
-                name: "Pantry",
-                alts: [],
-                description: "makan makan",
-                coordinates: [Coordinate(latitude: -6.30194444,
-                                         longitude: 106.65222222)]),
-            Endpoint(
-                icon: "arrowshape.down",
-                name: "Hallway (End)",
-                alts: [],
-                description: "hampir makan",
-                coordinates: [Coordinate(latitude: -6.30222222,
-                                         longitude: 106.65250000)])
-        ],
         onSelect: { _ in }
-    )
+    ).environmentObject(NavigationState())
 }

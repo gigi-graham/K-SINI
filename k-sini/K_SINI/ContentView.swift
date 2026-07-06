@@ -26,15 +26,13 @@ struct ContentView: View {
                     path.append(.confirmPoints)
                 }
             )
-            .environmentObject(points) // below what meaning
+            .environmentObject(points) 
             .navigationDestination(for: AppScreen.self){
                 screen in switch screen {
                 case .confirmPoints:
                     ConfirmPointsView()
                         .environmentObject(points)
                         .task {
-//                            points.start = NavigationState.detectStartingPoint(points) -> points.start is already set by the class
-                            // -> detectStartingPoint(points) is for static func
                             points.loadEndpoints()
                             await points.detectStartingPoint()
                         }

@@ -19,22 +19,20 @@ struct ConfirmPointsSheet: View {
     // change which one i need to edit
     
     var body: some View {
-        VStack(){ // title + rows + button
+        VStack{ // title + rows + button
             //title
             
             Text("Pratinjau Arah")
                 .font(.title3)
                 .fontWeight(.bold)
-                .padding(.top, 15)
+                .padding(.top, 25)
             
             //rows
             
             List {
                 //lokasi saat ini
                 Button {
-//                    onSelect(endpoint)
                     editTarget = .start
-//                    dismiss()
                 } label: {
                     VStack(alignment: .leading){
                         // start
@@ -51,17 +49,14 @@ struct ConfirmPointsSheet: View {
                         // description
                         Text(points.start?.description ?? "")
                             .font(.body)
-                            .foregroundStyle(Color.secondary)
-                        
+                            .foregroundStyle(Color.secondary)  
                     }
                     
                 }
                 
                 //destinasi
                 Button {
-//                    onSelect(endpoint)
                     editTarget = .destination
-//                    dismiss()
                 } label: {
                     VStack(alignment: .leading){
                         // start
@@ -84,7 +79,11 @@ struct ConfirmPointsSheet: View {
                     
                 }
                 
-            }.padding(.top, -5)
+            }
+            .contentMargins(.top, 10)
+            .listStyle(.insetGrouped)
+            .scrollDisabled(true)
+            .padding(.bottom, 15)
             
             //button
             Button("Mulai Navigasi"){
